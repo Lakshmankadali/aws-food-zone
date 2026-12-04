@@ -1,0 +1,10 @@
+{
+  "ImageId": "ami-04ab31e2828de8e97",
+  "InstanceType": "t3.micro",
+  "SecurityGroupIds": ["sg-0c65e838d3e26562b"],
+  "IamInstanceProfile": { "Name": "foodzone-ec2-role" },
+  "MetadataOptions": { "HttpTokens": "required" },
+  "TagSpecifications": [
+    { "ResourceType": "instance", "Tags": [ { "Key": "Name", "Value": "foodzone-asg" } ] }
+  ]
+}

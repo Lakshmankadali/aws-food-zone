@@ -4,7 +4,7 @@ A hands-on AWS project where I take one web application, **Food Zone** (a React 
 
 Each phase builds on the previous one. Every phase folder has a README with what I built, why, the commands I used, the problems I hit and how I fixed them.
 
-**Author:** [Lakshman Kadali](https://linkedin.com/in/lakshman.kadali) · **Region:** eu-north-1 (Stockholm) · **Status:** Phases 0 to 3 complete, Phase 4 next
+**Author:** [Lakshman Kadali](https://linkedin.com/in/lakshman.kadali) · **Region:** eu-north-1 (Stockholm) · **Status:** Phases 0 to 4 complete
 
 ---
 
@@ -16,7 +16,7 @@ Each phase builds on the previous one. Every phase folder has a README with what
 | [1. Static website](./phase-1/README.md) | Hosted the React build on a private S3 bucket behind CloudFront, with SPA routing, cache invalidation, versioning and lifecycle rules | S3, CloudFront (OAC) | ✅ Done |
 | [2. Docker on EC2](./phase-2/README.md) | Containerized the app (multi-stage Dockerfile, Nginx, 54 MB image), deployed it to EC2 with user data, baked an AMI, added Session Manager, EBS resize and a CloudWatch alarm with email alerts | EC2, AMI, EBS, Systems Manager, CloudWatch, SNS | ✅ Done |
 | [3. Custom VPC](./phase-3/README.md) | Designed my own VPC across two Availability Zones with public and private subnets; ran the app in a private subnet with no public IP, behind a NAT gateway, reached through Session Manager port forwarding; tested security groups vs network ACLs | VPC, subnets, route tables, internet gateway, NAT gateway, NACLs | ✅ Done |
-| 4. High availability | Application Load Balancer and Auto Scaling across both Availability Zones | ALB, Auto Scaling | ⏭️ Next |
+| [4. High availability](./phase-4/README.md) | Put the private servers behind an Application Load Balancer with an Auto Scaling group across two AZs; tested self-healing (36 of 36 requests succeeded while an instance was replaced) and scale out from 2 to 4 instances | ALB, target groups, EC2 Auto Scaling, launch templates, CloudWatch | ✅ Done |
 
 Later phases will add CI/CD, infrastructure as code with Terraform, and monitoring.
 
@@ -35,7 +35,7 @@ Phase 3:  VPC 10.0.0.0/16, two Availability Zones
                                   outbound only, through NAT
           Admin access: Session Manager (no SSH, no open ports)
 
-Phase 4:  User ──> Load balancer (public subnets) ──> Auto Scaling group (private subnets)
+Phase 4:  User ──> ALB (public subnets) ──> Auto Scaling group, 2 to 4 EC2 (private subnets, 2 AZs)
 ```
 
 ---
@@ -45,6 +45,7 @@ Phase 4:  User ──> Load balancer (public subnets) ──> Auto Scaling group
 - **Security:** least privilege IAM, MFA, no long-term keys on servers (instance roles), no SSH (Session Manager), private subnets
 - **Networking:** CIDR planning, public vs private subnets, route tables, NAT, stateful vs stateless firewalls
 - **Containers:** multi-stage Docker builds, health checks, image tagging, Docker Hub
+- **High availability:** load balancing, health checks, self-healing and auto scaling across two AZs, tested with real failures
 - **Operations:** monitoring and alerts, EBS snapshots and AMIs, online disk resize
 - **Cost control:** budgets, cleaning up hourly resources (NAT gateway, Elastic IP) after every phase
 - **Troubleshooting:** each phase README has a "problems I hit" table with the cause, fix and lesson

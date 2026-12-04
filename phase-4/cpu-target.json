@@ -1,0 +1,1 @@
+{ "PredefinedMetricSpecification": { "PredefinedMetricType": "ASGAverageCPUUtilization" }, "TargetValue": 30.0 }
