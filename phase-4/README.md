@@ -105,4 +105,4 @@ Kept (no hourly cost): VPC, subnets, target group, launch template, security gro
 
 Elastic Load Balancing (ALB) · Target groups · Amazon EC2 Auto Scaling · Launch templates · Amazon CloudWatch · Amazon VPC · NAT gateway · AWS Systems Manager Session Manager · AWS CLI · PowerShell · stress-ng
 
-**Previous:** [Phase 3: Custom VPC](../phase-3/README.md)
+**Previous:** [Phase 3: Custom VPC](../phase-3/README.md) · **Next:** [Phase 5: Database and API](../phase-5/README.md)
